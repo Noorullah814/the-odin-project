@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battleship | The Odin Project</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>BATTLESHIP</h1>
+      <div class="mode-controls">
+        <button id="mode-cpu-btn" class="btn btn-active" type="button">
+          vs Computer (Smart AI)
+        </button>
+        <button id="mode-pvp-btn" class="btn" type="button">
+          2-Player (Pass Device)
+        </button>
+        <button id="new-game-btn" class="btn btn-secondary" type="button">
+          New Game
+        </button>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <section class="status-banner" aria-live="polite">
+        <p id="status-text">Deploy your fleet to begin battle.</p>
+      </section>
+
+      <!-- Ship Placement Dock (Visible during setup phase) -->
+      <section id="setup-panel" class="setup-panel">
+        <div class="setup-controls">
+          <button id="rotate-btn" class="btn" type="button">
+            Axis: Horizontal (R)
+          </button>
+          <button id="randomize-btn" class="btn" type="button">
+            Randomize Fleet
+          </button>
+          <button id="start-battle-btn" class="btn btn-primary" type="button" disabled>
+            Start Battle
+          </button>
+        </div>
+        <p class="setup-hint">
+          Click a ship below (or drag &amp; drop it directly onto your grid) to deploy.
+        </p>
+        <div id="ship-dock" class="ship-dock"></div>
+      </section>
+
+      <!-- Dual 10x10 Boards -->
+      <section class="boards-wrapper">
+        <div class="board-card">
+          <div class="board-header">
+            <h2 id="p1-board-title">Your Fleet</h2>
+            <span id="p1-ships-left" class="fleet-badge">Ships: 5</span>
+          </div>
+          <div id="p1-board" class="board-grid" role="grid" aria-label="Player 1 Board"></div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-header">
+            <h2 id="p2-board-title">Enemy Waters</h2>
+            <span id="p2-ships-left" class="fleet-badge">Ships: 5</span>
+          </div>
+          <div id="p2-board" class="board-grid" role="grid" aria-label="Player 2 Board"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pass-Device Privacy Curtain (2-Player Extra Credit) -->
+    <div id="pass-overlay" class="pass-overlay hidden">
+      <div class="pass-card">
+        <h2 id="pass-title">Pass Device to Player 2</h2>
+        <p id="pass-subtitle">Make sure the other player looks away before continuing.</p>
+        <button id="pass-ready-btn" class="btn btn-primary" type="button">
+          I'm Ready
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/index.js"></script>
+  </body>
+</html>
