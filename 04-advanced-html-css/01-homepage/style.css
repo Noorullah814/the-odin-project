@@ -1,0 +1,463 @@
+:root {
+  --primary-teal: #0891b2;
+  --primary-teal-dark: #0e7490;
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --text-dark: #111827;
+  --text-body: #4b5563;
+  --text-light: #ffffff;
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.14);
+  --shadow-portrait: 0 12px 28px rgba(0, 0, 0, 0.24);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.container {
+  width: min(1240px, 90%);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   1. HERO / ABOUT ME SECTION (Desktop Default > 1024px)
+   ========================================================= */
+.hero {
+  position: relative;
+  padding: 3.5rem 0 4.5rem;
+}
+
+.hero-slant {
+  position: absolute;
+  inset: 0;
+  height: 82%;
+  background: var(--primary-teal);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+  z-index: 0;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.about-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.portrait-box {
+  position: relative;
+  flex: 0 0 420px;
+  z-index: 2;
+  box-shadow: var(--shadow-portrait);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+}
+
+.hero-name {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 500;
+  color: var(--text-light);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+  padding: 0 0.75rem;
+  line-height: 1.15;
+}
+
+.about-content {
+  flex: 1;
+  background: var(--bg-card);
+  padding: 2.5rem 2.75rem 2.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.about-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  margin-bottom: 1.75rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  color: var(--text-dark);
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--primary-teal);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   2. MY WORK SECTION (3-Column Desktop Grid)
+   ========================================================= */
+.work-section {
+  padding: 2rem 0 5.5rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.card-banner {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--text-light);
+}
+
+.banner-1 { background: #991b1b; }
+.banner-2 { background: #7c3aed; }
+.banner-3 { background: #15803d; }
+.banner-4 { background: #c2410c; }
+.banner-5 { background: #0369a1; }
+.banner-6 { background: #4338ca; }
+
+.card-body {
+  padding: 1.25rem 1.5rem 2rem;
+  flex: 1;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.card-title-row h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.card-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.card-icons a {
+  display: inline-flex;
+  color: var(--text-dark);
+}
+
+.card-icons a:hover,
+.card-icons a:focus-visible {
+  color: var(--primary-teal);
+  transform: scale(1.1);
+}
+
+.card-body p {
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+/* =========================================================
+   3. CONTACT FOOTER (Desktop 2-Column Split)
+   ========================================================= */
+.contact-footer {
+  background: var(--primary-teal);
+  color: var(--text-light);
+  padding: 3.75rem 0;
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.contact-info h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  margin-bottom: 1.1rem;
+}
+
+.contact-lead {
+  font-size: 1.05rem;
+  margin-bottom: 1.35rem;
+  max-width: 42ch;
+}
+
+.contact-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.65rem;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contact-line a:hover,
+.contact-line a:focus-visible {
+  text-decoration: underline;
+}
+
+.contact-footer .social-links {
+  justify-content: flex-start;
+  gap: 1.35rem;
+}
+
+.contact-footer .social-links a {
+  color: var(--text-light);
+}
+
+.contact-footer .social-links a:hover,
+.contact-footer .social-links a:focus-visible {
+  color: #e0f2fe;
+}
+
+.footer-photo {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================================================
+   4. TABLET BREAKPOINT (601px - 1024px)
+   Float-wrap portrait inside About card + 2-column grid
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 5.5rem 0 3.5rem;
+  }
+
+  .hero-slant {
+    height: 68%;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 0 100%);
+  }
+
+  /* Switch from flex row to block so float text-wrapping works cleanly */
+  .about-wrapper {
+    display: block;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    padding: 2.25rem 2.25rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .about-wrapper::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .portrait-box {
+    float: left;
+    width: 310px;
+    margin: -5rem 1.75rem 1rem -3.5rem;
+  }
+
+  .portrait-img {
+    height: 360px;
+  }
+
+  .hero-name {
+    top: 0.75rem;
+    bottom: auto;
+    left: auto;
+    right: -11.5rem;
+    text-align: left;
+    font-size: 2.5rem;
+  }
+
+  .about-content {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .about-content h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.85rem;
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer-photo {
+    height: 320px;
+  }
+}
+
+/* =========================================================
+   5. MOBILE BREAKPOINT (320px - 600px)
+   Single-column stack across Hero, Work, and Footer
+   ========================================================= */
+@media (max-width: 600px) {
+  .hero {
+    padding: 1.75rem 0 2.5rem;
+  }
+
+  .hero-slant {
+    height: 46%;
+    clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
+  }
+
+  .about-wrapper {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .portrait-box {
+    float: none;
+    width: 100%;
+    margin: 0 0 1.75rem;
+  }
+
+  .portrait-img {
+    height: 410px;
+  }
+
+  .hero-name {
+    top: auto;
+    bottom: 0.75rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 2.65rem;
+  }
+
+  .about-content h2,
+  .section-heading {
+    text-align: center;
+  }
+
+  .about-content .social-links {
+    justify-content: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .contact-footer {
+    padding: 2.75rem 0 0;
+  }
+
+  .contact-footer .container {
+    width: 100%;
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-info {
+    width: 90%;
+    margin-inline: auto;
+  }
+
+  .contact-info h2 {
+    text-align: center;
+  }
+
+  .contact-footer .social-links {
+    justify-content: center;
+  }
+
+  .footer-photo {
+    height: 300px;
+    box-shadow: none;
+  }
+}
