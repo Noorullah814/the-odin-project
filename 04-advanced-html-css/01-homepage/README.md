@@ -6,11 +6,11 @@ The project showcases a personal developer profile, selected projects, social li
 
 ## Preview
 
-### 1. Desktop Preview
+### 1. Homepage Preview
 
 ![Homepage Preview](./screenshots/hero-preview.png)
 
-### 2. Mobile Preview
+### 2. Footer Preview
 
 ![Footer Preview](./screenshots/footer-preview.png)
 
