@@ -4,17 +4,6 @@ A responsive personal homepage built with **HTML5 and CSS3** as part of The Odin
 
 The project showcases a personal developer profile, selected projects, social links, and contact information in a clean, responsive layout.
 
-## Preview
-
-### 1. Homepage Preview
-
-![Homepage Preview](./screenshots/hero-preview.png)
-
-### 2. Footer Preview
-
-![Footer Preview](./screenshots/footer-preview.png)
-
-
 ## Features
 
 - **About Me Section:** Personal introduction with a profile image and social media links.
